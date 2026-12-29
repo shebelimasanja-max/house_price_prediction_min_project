@@ -95,5 +95,6 @@ cancel_button.addEventListener('click',(params)=>{
     document.getElementById('income').value="high";
     message_result.textContent="RESULT";
     message_result.style.color="black";
+    message_result.style.fontSize="16px";
 
 });
