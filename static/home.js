@@ -3,9 +3,8 @@ const cancel_button=document.getElementById('cancel_button')
 const message_result=document.getElementById('result')
 
 
-async function handleInput(event) {
+predict_button.addEventListener('click',async function(event) {
     event.preventDefault();
-    // obtain values
     let area=document.getElementById('area').value;
     let bedrooms=document.getElementById('bedrooms').value;
     let bathrooms=document.getElementById('bathrooms').value;
@@ -24,7 +23,7 @@ async function handleInput(event) {
     let population=document.getElementById('population').value;
     let location=document.getElementById('location').value;
     let income=document.getElementById('income').value;
-    if (area.trim()==="" || age.trim()=="" || bedrooms.trim()=="" || bathrooms.trim()==""
+    if (area.trim()=="" || age.trim()=="" || bedrooms.trim()=="" || bathrooms.trim()==""
         || floors.trim()=="" || distance.trim()=="" || garage.trim()=="" ||
         parking.trim()=="" || garden.trim()=="" || security.trim()=="" || school.trim()=="" ||
         hospital.trim()=="" || shopping.trim()=="" || crime.trim()=="" ||
@@ -32,10 +31,8 @@ async function handleInput(event) {
         message_result.textContent="Error: Fill all fields, then proceed";
         message_result.style.color="red";
         message_result.style.fontSize='20px';
-        return;
     }
     else{
-        // create json body
         const body_json={
         "area":area,
         "bedrooms":bedrooms,
@@ -73,11 +70,30 @@ async function handleInput(event) {
     message_result.style.color=data.color;
     message_result.style.fontWeight=data.fontweight;
     message_result.style.fontSize=data.fontsize;
-   };
 }
-    
-predict_button.addEventListener('click',handleInput);
+})
 
-cancel_button.addEventListener('click',async function(){
-    fetch('/')
+cancel_button.addEventListener('click',(params)=>{
+    params.preventDefault();
+    document.getElementById('area').value="";
+    document.getElementById('bedrooms').value="";
+    document.getElementById('bathrooms').value="";
+    document.getElementById('floors').value="";
+    document.getElementById('age').value="";
+    document.getElementById('distance').value="";
+    document.getElementById('garage').value="";
+    document.getElementById('parking').value="";
+    document.getElementById('garden').value="";
+    document.getElementById('security').value="";
+    document.getElementById('school').value="";
+    document.getElementById('hospital').value="";
+    document.getElementById('shopping').value="";
+    document.getElementById('crime').value="";
+    document.getElementById('transport').value="";
+    document.getElementById('population').value="";
+    document.getElementById('location').value="premium";
+    document.getElementById('income').value="high";
+    message_result.textContent="RESULT";
+    message_result.style.color="black";
+
 });
